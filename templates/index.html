@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockWise AI | Future Price Prediction</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header style="position: relative;">
+            <a href="/logout"
+                style="position: absolute; right: 0; top: 0; color: #94a3b8; text-decoration: none; border: 1px solid #334155; padding: 8px 16px; border-radius: 8px; font-size: 0.9rem; transition: all 0.3s;"
+                onmouseover="this.style.borderColor='#3b82f6'; this.style.color='white'"
+                onmouseout="this.style.borderColor='#334155'; this.style.color='#94a3b8'">Logout</a>
+            <div class="logo">StockWise <span class="highlight">AI</span></div>
+            <p class="subtitle">Predict the future of the market with machine learning</p>
+        </header>
+
+        <main>
+            <div class="search-box">
+                <input type="text" id="tickerInput" placeholder="Enter Stock Ticker (e.g., AAPL, RELIANCE.NS)">
+                <button id="predictBtn">
+                    <span id="btnText">Predict</span>
+                    <div class="loader" id="loader"></div>
+                </button>
+            </div>
+
+            <div class="quick-chips">
+                <span class="chip-label">Quick Access:</span>
+                <button class="chip" onclick="setTicker('GOLDBEES.NS')">Gold (India)</button>
+                <button class="chip" onclick="setTicker('SILVERBEES.NS')">Silver (India)</button>
+                <button class="chip" onclick="setTicker('RELIANCE.NS')">Reliance</button>
+                <button class="chip" onclick="setTicker('TCS.NS')">TCS</button>
+                <button class="chip" onclick="setTicker('HDFCBANK.NS')">HDFC Bank</button>
+            </div>
+
+            <div id="resultArea" class="hidden">
+                <div class="price-card">
+                    <h2>Current Price</h2>
+                    <span id="currentPrice" class="price">$0.00</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="stockChart"></canvas>
+                </div>
+
+                <div class="analysis-container">
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="openTab('fundamental')">Fundamental</button>
+                        <button class="tab-btn" onclick="openTab('technical')">Technical</button>
+                        <button class="tab-btn" onclick="openTab('quantitative')">Quantitative</button>
+                    </div>
+
+                    <div id="fundamental" class="tab-content active">
+                        <div class="grid-container" id="fundamentalGrid"></div>
+                    </div>
+                    <div id="technical" class="tab-content">
+                        <div class="grid-container" id="technicalGrid"></div>
+                    </div>
+                    <div id="quantitative" class="tab-content">
+                        <div class="grid-container" id="quantitativeGrid"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="errorArea" class="hidden error-msg"></div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
