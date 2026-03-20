@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockWise AI | Profile</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #080c14;
+            --bg2: #0d1422;
+            --card: #0f1929;
+            --border: #1e2d45;
+            --border2: #2a3f5f;
+            --primary: #3b82f6;
+            --primary2: #60a5fa;
+            --accent: #10b981;
+            --red: #ef4444;
+            --text: #f1f5f9;
+            --text2: #94a3b8;
+            --text3: #475569;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+            background-size: 44px 44px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page-wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+            width: 100%;
+        }
+
+        /* ── Header ── */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 48px;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text2);
+            text-decoration: none;
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: var(--card);
+            transition: all 0.25s;
+        }
+
+        .back-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary2);
+            background: rgba(59, 130, 246, 0.08);
+        }
+
+        /* ── Profile card ── */
+        .profile-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            animation: fadeUp 0.4s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Banner */
+        .profile-banner {
+            height: 120px;
+            background: linear-gradient(135deg, #0a1e3d 0%, #0e2a4a 50%, #091827 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(59, 130, 246, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.06) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .profile-banner::after {
+            content: '';
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 200px;
+            background: radial-gradient(ellipse, rgba(59, 130, 246, 0.2), transparent 70%);
+        }
+
+        /* Avatar */
+        .avatar-wrap {
+            padding: 0 36px;
+            margin-top: -44px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .avatar {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), #1d4ed8);
+            border: 3px solid var(--card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Info */
+        .profile-info {
+            padding: 20px 36px 36px;
+        }
+
+        .user-name {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .user-email {
+            font-size: 0.9rem;
+            color: var(--text3);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .user-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 28px;
+        }
+
+        /* Stats row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            padding: 20px;
+            background: var(--bg2);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin: 0 -36px 28px;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 12px 8px;
+        }
+
+        .stat-val {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text3);
+        }
+
+        /* Actions */
+        .action-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            border: 1px solid var(--border);
+        }
+
+        .action-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .action-text {
+            flex: 1;
+        }
+
+        .action-text strong {
+            display: block;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .action-text small {
+            font-size: 0.78rem;
+            color: var(--text3);
+        }
+
+        .action-arrow {
+            color: var(--text3);
+            font-size: 0.8rem;
+        }
+
+        /* Dashboard btn */
+        .btn-dashboard {
+            background: rgba(59, 130, 246, 0.06);
+            color: var(--primary2);
+        }
+
+        .btn-dashboard .action-icon {
+            background: rgba(59, 130, 246, 0.12);
+            color: var(--primary2);
+        }
+
+        .btn-dashboard:hover {
+            background: rgba(59, 130, 246, 0.12);
+            border-color: var(--primary);
+        }
+
+        /* Logout btn */
+        .btn-logout {
+            background: rgba(239, 68, 68, 0.05);
+            color: #fca5a5;
+        }
+
+        .btn-logout .action-icon {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--red);
+        }
+
+        .btn-logout:hover {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: var(--red);
+        }
+
+        @media (max-width: 500px) {
+            .profile-info {
+                padding: 20px 24px 28px;
+            }
+
+            .avatar-wrap {
+                padding: 0 24px;
+            }
+
+            .stats-row {
+                margin: 0 -24px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-wrap">
+
+        <header>
+            <div class="logo">Stock<span>Wise</span> AI</div>
+            <a href="{{ url_for('index') }}" class="back-btn">
+                <i class="fa fa-arrow-left"></i> Dashboard
+            </a>
+        </header>
+
+        <div class="profile-card">
+            <div class="profile-banner"></div>
+
+            <div class="avatar-wrap">
+                <div class="avatar">{{ user[0].upper() if user else 'U' }}</div>
+            </div>
+
+            <div class="profile-info">
+                <div class="user-name">{{ user.split('@')[0].title() if '@' in user else user }}</div>
+                <div class="user-email"><i class="fa fa-envelope" style="font-size:0.8rem"></i> {{ user }}</div>
+                <div class="user-badge"><i class="fa fa-circle-check"></i> Active Account</div>
+
+                <div class="stats-row">
+                    <div class="stat">
+                        <div class="stat-val" style="color:var(--primary)">∞</div>
+                        <div class="stat-label">Predictions</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-val" style="color:var(--accent)">Free</div>
+                        <div class="stat-label">Plan</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-val">NSE</div>
+                        <div class="stat-label">Market</div>
+                    </div>
+                </div>
+
+                <div class="action-list">
+                    <a href="{{ url_for('index') }}" class="action-btn btn-dashboard">
+                        <div class="action-icon"><i class="fa fa-chart-line"></i></div>
+                        <div class="action-text">
+                            <strong>Back to Dashboard</strong>
+                            <small>View predictions and analysis</small>
+                        </div>
+                        <i class="fa fa-chevron-right action-arrow"></i>
+                    </a>
+
+                    <a href="{{ url_for('logout') }}" class="action-btn btn-logout">
+                        <div class="action-icon"><i class="fa fa-right-from-bracket"></i></div>
+                        <div class="action-text">
+                            <strong>Sign Out</strong>
+                            <small>Log out of your account</small>
+                        </div>
+                        <i class="fa fa-chevron-right action-arrow"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>
