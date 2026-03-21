@@ -4,109 +4,707 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockWise AI | Login</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
-    <title>Login - Stock Predictor</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #080c14;
+            --bg2: #0d1422;
+            --card: #0f1929;
+            --border: #1e2d45;
+            --border2: #2a3f5f;
+            --primary: #3b82f6;
+            --primary2: #60a5fa;
+            --accent: #10b981;
+            --text: #f1f5f9;
+            --text2: #94a3b8;
+            --text3: #475569;
+            --red: #ef4444;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Animated background */
+        .bg-fx {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-fx::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+            background-size: 44px 44px;
+        }
+
+        .glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            animation: drift 10s ease-in-out infinite alternate;
+        }
+
+        .glow-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.12), transparent 70%);
+            top: -100px;
+            left: -100px;
+        }
+
+        .glow-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.08), transparent 70%);
+            bottom: -100px;
+            right: -100px;
+            animation-delay: -5s;
+        }
+
+        @keyframes drift {
+            from {
+                transform: translate(0, 0);
+            }
+
+            to {
+                transform: translate(40px, 30px);
+            }
+        }
+
+        /* ── Layout ── */
+        .auth-wrapper {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            width: 900px;
+            max-width: 95vw;
+            min-height: 560px;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ── Left panel ── */
+        .panel-left {
+            background: linear-gradient(135deg, #0a1628 0%, #0d1f3c 100%);
+            padding: 52px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .panel-left::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.1), transparent 70%);
+        }
+
+        .brand .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .brand .logo span {
+            color: var(--primary);
+        }
+
+        .brand .tagline {
+            font-size: 0.82rem;
+            color: var(--text3);
+            font-weight: 400;
+        }
+
+        .panel-features {
+            margin: auto 0;
+        }
+
+        .panel-features h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 28px;
+            background: linear-gradient(135deg, #f1f5f9, #94a3b8);
+            background-clip: text;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .feature-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            color: var(--primary2);
+            flex-shrink: 0;
+        }
+
+        .feature-text strong {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+
+        .feature-text span {
+            font-size: 0.78rem;
+            color: var(--text3);
+        }
+
+        .panel-footer {
+            font-size: 0.75rem;
+            color: var(--text3);
+        }
+
+        /* ── Right panel (form) ── */
+        .panel-right {
+            background: var(--card);
+            padding: 52px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Tab switcher */
+        .form-tabs {
+            display: flex;
+            gap: 0;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 36px;
+        }
+
+        .form-tab {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text3);
+            padding: 10px;
+            border-radius: 9px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .form-tab.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 2px 10px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Forms */
+        .auth-form {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .form-subtitle {
+            font-size: 0.85rem;
+            color: var(--text3);
+            margin-bottom: 28px;
+        }
+
+        .field {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 7px;
+        }
+
+        .field input {
+            width: 100%;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 12px 16px 12px 42px;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.93rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .field input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .field .icon {
+            position: absolute;
+            bottom: 13px;
+            left: 14px;
+            color: var(--text3);
+            font-size: 0.85rem;
+            pointer-events: none;
+        }
+
+        .error-banner {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.83rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 10px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #2563eb;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+            color: var(--text3);
+            font-size: 0.78rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .google-btn {
+            width: 100%;
+            background: var(--bg2);
+            color: var(--text2);
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: border-color 0.2s, color 0.2s;
+            text-decoration: none;
+        }
+
+        .google-btn:hover {
+            border-color: var(--border2);
+            color: var(--text);
+        }
+
+        /* OTP Input */
+        .otp-input {
+            width: 100%;
+            background: var(--bg2);
+            border: 2px solid var(--border);
+            color: var(--text);
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.2s;
+            text-align: center;
+            letter-spacing: 8px;
+        }
+
+        .otp-input::placeholder {
+            color: var(--text3);
+            letter-spacing: normal;
+        }
+
+        .otp-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3);
+            background: rgba(59, 130, 246, 0.08);
+        }
+
+        /* Mobile */
+        @media (max-width: 700px) {
+            .auth-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .panel-left {
+                display: none;
+            }
+
+            .panel-right {
+                padding: 40px 28px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <div class="container" id="container">
+    <div class="bg-fx">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
 
-        <!-- Sign Up Form (Register) -->
-        <div class="form-container sign-up">
-            <form action="/login" method="POST">
-                <h1>Create Account</h1>
-                <div class="social-icons">
-                    <a href="/google_login" class="icon"><i class="fa-brands fa-google-plus-g"></i></a>
-                </div>
-                <span>or use your email for registration</span>
+    <div class="auth-wrapper">
+        <!-- Left branding panel -->
+        <div class="panel-left">
+            <div class="brand">
+                <div class="logo">Stock<span>Wise</span> AI</div>
+                <div class="tagline">Intelligent market predictions</div>
+            </div>
 
-                <input type="hidden" name="action" value="register">
+            <div class="panel-features">
+                <h2>Make smarter investment decisions</h2>
 
-                <div class="input-box">
-                    <input type="text" name="name" required>
-                    <label>Name</label>
-                    <i class="fa-solid fa-user"></i>
-                </div>
-
-                <div class="input-box">
-                    <input type="email" name="email" required>
-                    <label>Email</label>
-                    <i class="fa-solid fa-envelope"></i>
-                </div>
-
-                <div class="input-box">
-                    <input type="password" name="password" required>
-                    <label>Password</label>
-                    <i class="fa-solid fa-lock"></i>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fa fa-brain"></i></div>
+                    <div class="feature-text">
+                        <strong>ML-Powered Predictions</strong>
+                        <span>Gradient boosting models trained on 2 years of data</span>
+                    </div>
                 </div>
 
-                <button type="submit">Sign Up</button>
-            </form>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fa fa-chart-line"></i></div>
+                    <div class="feature-text">
+                        <strong>Technical Analysis</strong>
+                        <span>RSI, MACD, Bollinger Bands &amp; more</span>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fa fa-shield-halved"></i></div>
+                    <div class="feature-text">
+                        <strong>Risk Metrics</strong>
+                        <span>Sharpe ratio, VaR, max drawdown analysis</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-footer">&copy; 2025 StockWise AI &middot; For educational purposes only</div>
         </div>
 
-        <!-- Sign In Form (Login) -->
-        <div class="form-container sign-in">
-            <form action="/login" method="POST">
-                <h1>Sign In</h1>
-                <div class="social-icons">
-                    <a href="/google_login" class="icon"><i class="fa-brands fa-google-plus-g"></i></a>
-                </div>
-                <span>or use your email password</span>
+        <!-- Right form panel -->
+        <div class="panel-right" data-otp-sent="{% if otp_sent %}true{% else %}false{% endif %}">
+            <div class="form-tabs" id="formTabs">
+                <button class="form-tab active" onclick="switchTab('login')">Login</button>
+                <button class="form-tab" onclick="switchTab('register')">Sign Up</button>
+            </div>
 
-                {% if error %}
-                <div class="error-msg">{{ error }}</div>
+            <!-- Login form -->
+            <div class="auth-form active" id="loginForm">
+                <div class="form-title">Welcome back</div>
+                <div class="form-subtitle">Sign in to your account to continue</div>
+
+                <div id="loginError" class="error-banner" style="display:none">
+                    <i class="fa fa-circle-exclamation"></i> <span id="loginErrorMsg"></span>
+                </div>
+
+                {% if error and not otp_sent %}
+                <div class="error-banner">
+                    <i class="fa fa-circle-exclamation"></i> <span>{{ error }}</span>
+                </div>
                 {% endif %}
 
-                <input type="hidden" name="action" value="login">
+                <form action="/login" method="POST">
+                    <input type="hidden" name="action" value="login">
 
-                <div class="input-box">
-                    <input type="email" name="email" required>
-                    <label>Email</label>
-                    <i class="fa-solid fa-envelope"></i>
+                    <div class="field">
+                        <label>Email</label>
+                        <i class="icon fa fa-envelope"></i>
+                        <input type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+                    </div>
+
+                    <div class="field">
+                        <label>Password</label>
+                        <i class="icon fa fa-lock"></i>
+                        <input type="password" name="password" placeholder="••••••••" required
+                            autocomplete="current-password">
+                    </div>
+
+                    <button type="submit" class="submit-btn">Sign In <i class="fa fa-arrow-right"></i></button>
+                </form>
+
+                <div class="divider">or</div>
+
+                <a href="/google_login" class="google-btn">
+                    <i class="fa-brands fa-google"></i> Guest mode
+                </a>
+            </div>
+
+            <!-- Register form -->
+            <div class="auth-form" id="registerForm">
+                <div class="form-title">Create account</div>
+                <div class="form-subtitle">Start predicting markets for free</div>
+
+                {% if error and show_register %}
+                <div class="error-banner">
+                    <i class="fa fa-circle-exclamation"></i> <span>{{ error }}</span>
                 </div>
+                {% endif %}
 
-                <div class="input-box">
-                    <input type="password" name="password" required>
-                    <label>Password</label>
-                    <i class="fa-solid fa-lock"></i>
+                <form action="/send_otp" method="POST" id="registerFormElement">
+                    <div class="field">
+                        <label>Email</label>
+                        <i class="icon fa fa-envelope"></i>
+                        <input type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+                    </div>
+
+                    <div class="field">
+                        <label>Password</label>
+                        <i class="icon fa fa-lock"></i>
+                        <input type="password" name="password" placeholder="Min. 6 characters" required
+                            autocomplete="new-password">
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="registerSubmitBtn"><i class="fa fa-paper-plane"></i>
+                        Send Verification Code</button>
+                </form>
+
+                <div class="divider">or</div>
+
+                <a href="/google_login" class="google-btn">
+                    <i class="fa-brands fa-google"></i> Guest mode
+                </a>
+            </div>
+
+            <!-- OTP form -->
+            <div class="auth-form" id="otpForm">
+                <div class="form-title">Verify email</div>
+                <div class="form-subtitle">Enter the 6-digit code sent to {{ pending_email }}</div>
+
+                {% if error and otp_sent %}
+                <div class="error-banner">
+                    <i class="fa fa-circle-exclamation"></i> <span>{{ error }}</span>
                 </div>
+                {% endif %}
 
-                <a href="#">Forget Your Password?</a>
-                <button type="submit">Sign In</button>
-            </form>
-        </div>
-
-        <!-- Toggle Overlay -->
-        <div class="toggle-container">
-            <div class="toggle">
-                <div class="toggle-panel toggle-left">
-                    <h1>Welcome Back!</h1>
-                    <p>Enter your personal details to use all of site features</p>
-                    <button class="hidden" id="login">Sign In</button>
+                {% if success and otp_sent %}
+                <div class="error-banner"
+                    style="background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.3); color: #6ee7b7;">
+                    <i class="fa fa-check-circle"></i> <span>{{ success }}</span>
                 </div>
-                <div class="toggle-panel toggle-right">
-                    <h1>Hello, Friend!</h1>
-                    <p>Register with your personal details to use all of site features</p>
-                    <button class="hidden" id="register">Sign Up</button>
+                {% endif %}
+
+                <form action="/verify_otp" method="POST">
+                    <div class="field">
+                        <label>Verification Code</label>
+                        <input type="text" name="otp" id="otpInput" class="otp-input" placeholder="Enter 6-digit code"
+                            maxlength="6" inputmode="numeric" autocomplete="off" required>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Verify & Create Account</button>
+                </form>
+
+                <div style="text-align: center; margin-top: 20px;">
+                    <p style="font-size: 0.85rem; color: var(--text3); margin-bottom: 12px;">Didn't receive the code?
+                    </p>
+                    <form action="/resend_otp" method="POST" style="display: inline;" id="resendForm">
+                        <button type="submit" class="submit-btn" id="resendBtn"
+                            style="background: transparent; color: var(--primary); border: 1px solid var(--primary); padding: 10px; width: auto;">
+                            <i class="fa fa-redo"></i> <span id="resendBtnText">Resend Code</span>
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>
-
     </div>
 
     <script>
-        const container = document.getElementById('container');
-        const registerBtn = document.getElementById('register');
-        const loginBtn = document.getElementById('login');
+        function switchTab(tab) {
+            document.querySelectorAll('.form-tab').forEach((b, i) => {
+                b.classList.toggle('active', (tab === 'login' && i === 0) || (tab === 'register' && i === 1));
+            });
+            document.getElementById('loginForm').classList.toggle('active', tab === 'login');
+            document.getElementById('registerForm').classList.toggle('active', tab === 'register');
+            // Hide OTP form when switching tabs
+            document.getElementById('otpForm').classList.remove('active');
+            document.getElementById('formTabs').style.display = 'flex';
+        }
 
-        registerBtn.addEventListener('click', () => {
-            container.classList.add("active");
+        // Handle register form submission - show loading state
+        document.addEventListener('DOMContentLoaded', function () {
+            const registerFormEl = document.getElementById('registerFormElement');
+            if (registerFormEl) {
+                registerFormEl.addEventListener('submit', function (e) {
+                    const submitBtn = document.getElementById('registerSubmitBtn');
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Sending...';
+                });
+            }
+
+            // Handle OTP input validation
+            const otpInput = document.getElementById('otpInput');
+            if (otpInput) {
+                otpInput.addEventListener('input', function (e) {
+                    // Only allow digits
+                    this.value = this.value.replace(/[^0-9]/g, '');
+
+                    // Limit to 6 digits
+                    if (this.value.length > 6) {
+                        this.value = this.value.slice(0, 6);
+                    }
+                });
+
+                otpInput.addEventListener('paste', function (e) {
+                    e.preventDefault();
+                    const pastedData = e.clipboardData.getData('text');
+                    const digits = pastedData.replace(/[^0-9]/g, '').slice(0, 6);
+                    this.value = digits;
+                });
+            }
         });
 
-        loginBtn.addEventListener('click', () => {
-            container.classList.remove("active");
+        // Countdown timer for Resend Code button (1 minute)
+        function startResendCountdown() {
+            const btn = document.getElementById('resendBtn');
+            const btnText = document.getElementById('resendBtnText');
+            if (!btn || !btnText) return;
+
+            let seconds = 60;
+            btn.disabled = true;
+            btn.style.opacity = '0.5';
+            btn.style.cursor = 'not-allowed';
+
+            function tick() {
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                btnText.textContent = 'Resend in ' + mins + ':' + (secs < 10 ? '0' : '') + secs;
+                if (seconds <= 0) {
+                    btn.disabled = false;
+                    btn.style.opacity = '1';
+                    btn.style.cursor = 'pointer';
+                    btnText.textContent = 'Resend Code';
+                    return;
+                }
+                seconds--;
+                setTimeout(tick, 1000);
+            }
+            tick();
+        }
+
+        // Check if OTP form should be shown on page load
+        window.addEventListener('DOMContentLoaded', function () {
+            const otpSent = document.querySelector('.panel-right').getAttribute('data-otp-sent') === 'true';
+
+            if (otpSent) {
+                // Hide login and register forms, show OTP form
+                document.getElementById('loginForm').classList.remove('active');
+                document.getElementById('registerForm').classList.remove('active');
+                document.getElementById('otpForm').classList.add('active');
+
+                // Hide tab switcher when showing OTP form
+                document.getElementById('formTabs').style.display = 'none';
+
+                // Start 1-minute countdown on Resend Code button
+                startResendCountdown();
+            }
         });
     </script>
 </body>

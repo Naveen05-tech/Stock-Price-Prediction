@@ -6,70 +6,642 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StockWise AI | Future Price Prediction</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #080c14;
+            --bg2: #0d1422;
+            --bg3: #111827;
+            --border: #1e2d45;
+            --border2: #243552;
+            --primary: #3b82f6;
+            --primary2: #60a5fa;
+            --accent: #10b981;
+            --accent2: #34d399;
+            --gold: #f59e0b;
+            --red: #ef4444;
+            --text: #f1f5f9;
+            --text2: #94a3b8;
+            --text3: #475569;
+            --card: #0f1929;
+            --glow: rgba(59, 130, 246, 0.15);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background grid */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Ambient glow */
+        body::after {
+            content: '';
+            position: fixed;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 500px;
+            background: radial-gradient(ellipse, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page-wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+
+        /* ── Header ── */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 28px 0 48px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 48px;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--text);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            padding: 3px 8px;
+            border-radius: 20px;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text2);
+            text-decoration: none;
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.25s;
+            background: var(--card);
+        }
+
+        .profile-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary2);
+            background: rgba(59, 130, 246, 0.08);
+        }
+
+        /* ── Hero ── */
+        .hero {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .hero h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 14px;
+            background: linear-gradient(135deg, #f1f5f9 0%, #94a3b8 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text2);
+            font-size: 1rem;
+            font-weight: 400;
+            max-width: 480px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ── Search ── */
+        .search-wrap {
+            max-width: 620px;
+            margin: 0 auto 20px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 8px 8px 8px 20px;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .search-box:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+        }
+
+        .search-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text3);
+        }
+
+        .predict-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+        }
+
+        .predict-btn:hover {
+            background: #2563eb;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+        }
+
+        .predict-btn:active {
+            transform: translateY(0);
+        }
+
+        .loader {
+            display: none;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ── Quick chips ── */
+        .quick-chips {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 48px;
+        }
+
+        .chip-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-right: 4px;
+        }
+
+        .chip {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            color: var(--text2);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .chip:hover {
+            border-color: var(--primary);
+            color: var(--primary2);
+            background: rgba(59, 130, 246, 0.08);
+        }
+
+        /* ── Result area ── */
+        .hidden {
+            display: none !important;
+        }
+
+        .error-msg {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        /* ── Price cards row ── */
+        .price-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+            animation: fadeUp 0.4s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .price-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px 24px;
+        }
+
+        .price-card .label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text3);
+            margin-bottom: 8px;
+        }
+
+        .price-card .value {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .price-card .change {
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .change.up {
+            color: var(--accent);
+        }
+
+        .change.down {
+            color: var(--red);
+        }
+
+        /* ── Chart ── */
+        .chart-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 28px;
+            animation: fadeUp 0.4s ease 0.1s both;
+        }
+
+        .chart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .chart-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .range-selector {
+            display: flex;
+            gap: 4px;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 4px;
+        }
+
+        .range-btn {
+            background: transparent;
+            border: none;
+            color: var(--text3);
+            padding: 5px 13px;
+            border-radius: 7px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 0.3px;
+        }
+
+        .range-btn:hover {
+            color: var(--text2);
+        }
+
+        .range-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        /* ── Analysis tabs ── */
+        .analysis-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            animation: fadeUp 0.4s ease 0.2s both;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            padding: 0 4px;
+            background: var(--bg2);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text3);
+            padding: 16px 24px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: color 0.2s;
+            position: relative;
+            letter-spacing: 0.3px;
+        }
+
+        .tab-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.2s;
+        }
+
+        .tab-btn:hover {
+            color: var(--text2);
+        }
+
+        .tab-btn.active {
+            color: var(--primary2);
+        }
+
+        .tab-btn.active::after {
+            transform: scaleX(1);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 24px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .metric-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            transition: border-color 0.2s;
+        }
+
+        .metric-card:hover {
+            border-color: var(--border2);
+        }
+
+        .metric-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text3);
+            margin-bottom: 6px;
+        }
+
+        .metric-value {
+            font-family: 'Syne', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .text-muted {
+            color: var(--text3);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .tabs {
+                overflow-x: auto;
+            }
+        }
+    </style>
 </head>
 
 <body>
-    <div class="container">
-        <header style="position: relative;">
-            <a href="/logout"
-                style="position: absolute; right: 0; top: 0; color: #94a3b8; text-decoration: none; border: 1px solid #334155; padding: 8px 16px; border-radius: 8px; font-size: 0.9rem; transition: all 0.3s;"
-                onmouseover="this.style.borderColor='#3b82f6'; this.style.color='white'"
-                onmouseout="this.style.borderColor='#334155'; this.style.color='#94a3b8'">Logout</a>
-            <div class="logo">StockWise <span class="highlight">AI</span></div>
-            <p class="subtitle">Predict the future of the market with machine learning</p>
+    <div class="page-wrap">
+
+        <header>
+            <div>
+                <div class="logo">Stock<span>Wise</span> <span style="color:var(--text2);font-weight:400">AI</span>
+                    <span class="logo-badge"><i class="fa fa-bolt"></i> Live</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <a href="/profile" class="profile-btn">
+                    <i class="fa-solid fa-circle-user"></i> Profile
+                </a>
+            </div>
         </header>
 
-        <main>
+        <div class="hero">
+            <h1>Predict Market Movements<br>with Machine Learning</h1>
+            <p>Enter any stock ticker to get AI-powered price predictions, technical analysis, and risk metrics.</p>
+        </div>
+
+        <div class="search-wrap">
             <div class="search-box">
-                <input type="text" id="tickerInput" placeholder="Enter Stock Ticker (e.g., AAPL, RELIANCE.NS)">
-                <button id="predictBtn">
-                    <span id="btnText">Predict</span>
+                <input type="text" id="tickerInput" placeholder="Enter ticker — e.g. RELIANCE.NS, AAPL, TCS.NS"
+                    autocomplete="off" spellcheck="false">
+                <button class="predict-btn" id="predictBtn">
+                    <span id="btnText">Analyse</span>
                     <div class="loader" id="loader"></div>
                 </button>
             </div>
+        </div>
 
-            <div class="quick-chips">
-                <span class="chip-label">Quick Access:</span>
-                <button class="chip" onclick="setTicker('GOLDBEES.NS')">Gold (India)</button>
-                <button class="chip" onclick="setTicker('SILVERBEES.NS')">Silver (India)</button>
-                <button class="chip" onclick="setTicker('RELIANCE.NS')">Reliance</button>
-                <button class="chip" onclick="setTicker('TCS.NS')">TCS</button>
-                <button class="chip" onclick="setTicker('HDFCBANK.NS')">HDFC Bank</button>
+        <div class="quick-chips">
+            <span class="chip-label">Quick:</span>
+            <button class="chip" onclick="setTicker('GOLDBEES.NS')"><i class="fa fa-coins"></i> Gold</button>
+            <button class="chip" onclick="setTicker('RELIANCE.NS')">Reliance</button>
+            <button class="chip" onclick="setTicker('TCS.NS')">TCS</button>
+            <button class="chip" onclick="setTicker('HDFCBANK.NS')">HDFC Bank</button>
+            <button class="chip" onclick="setTicker('INFY.NS')">Infosys</button>
+            <button class="chip" onclick="setTicker('AAPL')">Apple</button>
+        </div>
+
+        <div id="resultArea" class="hidden">
+
+            <div class="price-row">
+                <div class="price-card">
+                    <div class="label">Current Price</div>
+                    <div class="value" id="currentPrice">—</div>
+                    <div class="change" id="priceChange"></div>
+                </div>
             </div>
 
-            <div id="resultArea" class="hidden">
-                <div class="price-card">
-                    <h2>Current Price</h2>
-                    <span id="currentPrice" class="price">$0.00</span>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title" id="chartTitle">Price Chart</div>
+                    <div class="range-selector">
+                        <button class="range-btn" onclick="setRange('1M',this)">1M</button>
+                        <button class="range-btn" onclick="setRange('6M',this)">6M</button>
+                        <button class="range-btn active" onclick="setRange('1Y',this)">1Y</button>
+                        <button class="range-btn" onclick="setRange('5Y',this)">5Y</button>
+                        <button class="range-btn" onclick="setRange('MAX',this)">MAX</button>
+                    </div>
                 </div>
-
                 <div class="chart-container">
                     <canvas id="stockChart"></canvas>
                 </div>
-
-                <div class="analysis-container">
-                    <div class="tabs">
-                        <button class="tab-btn active" onclick="openTab('fundamental')">Fundamental</button>
-                        <button class="tab-btn" onclick="openTab('technical')">Technical</button>
-                        <button class="tab-btn" onclick="openTab('quantitative')">Quantitative</button>
-                    </div>
-
-                    <div id="fundamental" class="tab-content active">
-                        <div class="grid-container" id="fundamentalGrid"></div>
-                    </div>
-                    <div id="technical" class="tab-content">
-                        <div class="grid-container" id="technicalGrid"></div>
-                    </div>
-                    <div id="quantitative" class="tab-content">
-                        <div class="grid-container" id="quantitativeGrid"></div>
-                    </div>
-                </div>
             </div>
 
-            <div id="errorArea" class="hidden error-msg"></div>
-        </main>
+            <div class="analysis-card">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="openTab('fundamental', event)">Fundamental</button>
+                    <button class="tab-btn" onclick="openTab('technical', event)">Technical</button>
+                    <button class="tab-btn" onclick="openTab('quantitative', event)">Quantitative</button>
+                </div>
+                <div id="fundamental" class="tab-content active">
+                    <div class="grid-container" id="fundamentalGrid"></div>
+                </div>
+                <div id="technical" class="tab-content">
+                    <div class="grid-container" id="technicalGrid"></div>
+                </div>
+                <div id="quantitative" class="tab-content">
+                    <div class="grid-container" id="quantitativeGrid"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="errorArea" class="hidden error-msg"></div>
+
     </div>
 
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>

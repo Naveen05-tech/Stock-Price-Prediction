@@ -1,6 +1,8 @@
-flask
-yfinance
-pandas
-numpy
-scikit-learn
-matplotlib
+flask>=3.0
+yfinance>=0.2.40
+pandas>=2.0
+numpy>=1.26
+scikit-learn>=1.4
+matplotlib>=3.8
+gunicorn>=21.0
+python-dotenv>=1.0
